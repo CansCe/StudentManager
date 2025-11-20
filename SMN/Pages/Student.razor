@@ -1,0 +1,98 @@
+@page "/student"
+@using AntDesign
+@using AntDesign.TableModels
+@using SMN.Common.Dtos.Class
+@using SMN.Common.Dtos.Student
+@using Microsoft.AspNetCore.Components.Routing
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+
+<Breadcrumb Style="margin-bottom: 16px;">
+    <BreadcrumbItem>Home</BreadcrumbItem>
+    <BreadcrumbItem>Students</BreadcrumbItem>
+</Breadcrumb>
+
+<Card Style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 500;">Student Management</h2>
+    <p style="margin: 0; color: rgba(0, 0, 0, 0.45);">Manage student information</p>
+</Card>
+
+<Card Style="margin-top: 16px;">
+        <Space Direction="SpaceDirection.Vertical" Style="width: 100%;" Size="@SpaceSize.Large">
+        <Row Gutter="16">
+            <Col Span="12">
+                <Input SearchPlaceholder="Search by name, ID, or address..."
+                       AllowClear="true"
+                       @bind-Value="searchTerm"
+                       OnSearch="OnSearch"
+                       Style="width: 100%;" />
+            </Col>
+            <Col Span="6">
+                <Select TItem="ClassDto"
+                        TItemValue="int?"
+                        DataSource="@_classDtos"
+                        @bind-Value="@_selectedValue"
+                        LabelName="@nameof(ClassDto.ClassName)"
+                        ValueName="@nameof(ClassDto.Id)"
+                        Placeholder="Filter by class"
+                        AllowClear="true"
+                        Style="width: 100%;"
+                        OnSelectedItemChanged="OnSelectedItemChangedHandler" />
+            </Col>
+            <Col Span="6" Style="text-align: right;">
+                <Space>
+                    <NavLink href="/student/add">
+                        <Button Type="ButtonType.Primary" Icon="@IconType.Outline.Plus">
+                            Add Student
+                        </Button>
+                    </NavLink>
+                    <Button Icon="@IconType.Outline.Reload" OnClick="@RefreshData">
+                        Refresh
+                    </Button>
+                </Space>
+            </Col>
+        </Row>
+
+        <Table TItem="StudentDto"
+               DataSource="@filteredStudents"
+               Bordered="true"
+               Loading="@loading"
+               Size="TableSize.Middle"
+               ScrollY="600px">
+            <Column @bind-Field="@context.RowNumber" Title="#" Width="80px" />
+            <Column @bind-Field="@context.FullName" Title="Full Name" />
+            <Column @bind-Field="@context.DateOfBirth" Title="Date of Birth" Format="yyyy-MM-dd" />
+            <Column @bind-Field="@context.Address" Title="Address" />
+            <Column @bind-Field="@context.ClassName" Title="Class" />
+            <Column @bind-Field="@context.Subject" Title="Subject" />
+            <ActionColumn Title="Actions" Width="150px">
+                <Space>
+                    <NavLink href="@($"/student/edit/{context.Id}")">
+                        <Button Type="ButtonType.Link" Size="ButtonSize.Small" Icon="@IconType.Outline.Edit">
+                            Edit
+                        </Button>
+                    </NavLink>
+                    <Popconfirm Title="Are you sure to delete this student?"
+                                OnConfirm="@(() => Delete(context))"
+                                OnCancel="Cancel"
+                                OkText="Yes"
+                                CancelText="No">
+                        <Button Type="ButtonType.Link" Size="ButtonSize.Small" Danger="true" Icon="@IconType.Outline.Delete">
+                            Delete
+                        </Button>
+                    </Popconfirm>
+                </Space>
+            </ActionColumn>
+        </Table>
+
+        <div style="text-align: right; margin-top: 16px;">
+            <Pagination PageIndex="@pageNumber"
+                       PageSize="@pageSize"
+                       PageSizeOptions="@pageSizeOptions"
+                       ShowSizeChanger="true"
+                       Total="@totalStudent"
+                       OnChange="OnPageChanged"
+                       OnShowSizeChange="OnPageSizeChanged" />
+        </div>
+    </Space>
+</Card>

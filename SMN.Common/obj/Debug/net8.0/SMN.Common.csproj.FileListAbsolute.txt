@@ -1,0 +1,12 @@
+C:\Projects\SMN.Common\bin\Debug\net8.0\SMN.Common.deps.json
+C:\Projects\SMN.Common\bin\Debug\net8.0\SMN.Common.dll
+C:\Projects\SMN.Common\bin\Debug\net8.0\SMN.Common.pdb
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.csproj.AssemblyReference.cache
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.AssemblyInfoInputs.cache
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.AssemblyInfo.cs
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.csproj.CoreCompileInputs.cache
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.dll
+C:\Projects\SMN.Common\obj\Debug\net8.0\refint\SMN.Common.dll
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.pdb
+C:\Projects\SMN.Common\obj\Debug\net8.0\ref\SMN.Common.dll

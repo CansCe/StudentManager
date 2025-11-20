@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "..\\SMN.Service\\SMN.Service.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SMN.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

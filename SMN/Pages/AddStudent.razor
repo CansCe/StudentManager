@@ -1,0 +1,184 @@
+@page "/student/add"
+@rendermode InteractiveServer
+@using AntDesign
+@using SMN.Common.Dtos.Class
+@using SMN.Common.Dtos.Student
+@using SMN.Common.IServices
+@using Microsoft.AspNetCore.Components.Routing
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<Breadcrumb Style="margin-bottom: 16px;">
+    <BreadcrumbItem>
+        <NavLink href="/student">Students</NavLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>Add Student</BreadcrumbItem>
+</Breadcrumb>
+
+<Card>
+    <h2 style="margin: 0 0 16px 0; font-size: 20px; font-weight: 500;">Add New Student</h2>
+    
+    <Form Model="@creatingStudent" Layout="FormLayout.Vertical" LabelColSpan="6" WrapperColSpan="18">
+        <FormItem Label="Full Name" Required="true">
+            <Input @bind-Value="creatingStudent.FullName" Placeholder="Enter full name" />
+        </FormItem>
+        
+        <FormItem Label="Date of Birth" Required="true">
+            <DatePicker @bind-Value="creatingStudent.DateOfBirth" Style="width: 100%;" />
+        </FormItem>
+        
+        <FormItem Label="Address" Required="true">
+            <Input @bind-Value="creatingStudent.Address" 
+                   Placeholder="Enter address"
+                   TextArea="true"
+                   Rows="3" />
+        </FormItem>
+        
+        <FormItem Label="Class" Required="true">
+            <Select TItem="ClassDto"
+                    TItemValue="int?"
+                    DataSource="@_classSelect"
+                    @bind-Value="@creatingStudent.ClassId"
+                    LabelName="@nameof(ClassDto.ClassName)"
+                    ValueName="@nameof(ClassDto.Id)"
+                    Placeholder="Select a class"
+                    Style="width: 100%;" />
+        </FormItem>
+        
+        <FormItem WrapperColOffset="6" WrapperColSpan="18">
+            <Space>
+                <Button Type="ButtonType.Primary" OnClick="@HandleSubmit" Loading="@loading">
+                    Submit
+                </Button>
+                <Button OnClick="@Cancel">
+                    Cancel
+                </Button>
+            </Space>
+        </FormItem>
+    </Form>
+</Card>
+
+@code {
+    [Inject] IStudentGrpcService StudentService { get; set; } = default!;
+    [Inject] IClassGrpcService ClassService { get; set; } = default!;
+    [Inject] NotificationService Notification { get; set; } = default!;
+    [Inject] NavigationManager Navigation { get; set; } = default!;
+
+    private CreateStudentRequest creatingStudent = new()
+    {
+        DateOfBirth = DateTime.Now.AddYears(-18)
+    };
+    private List<ClassDto> _classSelect = new();
+    private bool loading = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var classes = await ClassService.GetAllClassesAsync();
+            _classSelect = classes?.Data?.ToList() ?? new List<ClassDto>();
+        }
+        catch (Exception ex)
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Error",
+                Description = $"Failed to load classes: {ex.Message}"
+            });
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        if (creatingStudent == null)
+        {
+            return;
+        }
+
+        // Basic validation
+        if (string.IsNullOrWhiteSpace(creatingStudent.FullName))
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Full Name is required"
+            });
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(creatingStudent.Address))
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Address is required"
+            });
+            return;
+        }
+
+        if (creatingStudent.DateOfBirth == default(DateTime))
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Date of Birth is required"
+            });
+            return;
+        }
+
+        if (!creatingStudent.ClassId.HasValue)
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Class is required"
+            });
+            return;
+        }
+
+        loading = true;
+        StateHasChanged();
+
+        try
+        {
+            var response = await StudentService.AddStudentAsync(creatingStudent);
+
+            if (response != null && response.Data != null)
+            {
+                await Notification.Open(new NotificationConfig()
+                {
+                    Message = "Success",
+                    Description = response.Message ?? "Student added successfully"
+                });
+                Navigation.NavigateTo("/student");
+            }
+            else
+            {
+                var errorMessage = response?.Message ?? "Failed to add student";
+                await Notification.Open(new NotificationConfig()
+                {
+                    Message = "Error",
+                    Description = errorMessage
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "System Error",
+                Description = $"Failed to add student: {ex.Message}"
+            });
+        }
+        finally
+        {
+            loading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/student");
+    }
+}
+

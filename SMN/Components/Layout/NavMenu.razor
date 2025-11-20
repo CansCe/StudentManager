@@ -1,0 +1,36 @@
+﻿@using AntDesign
+@using Microsoft.AspNetCore.Components.Routing
+
+<Menu Mode="MenuMode.Vertical" Theme="MenuTheme.Dark" DefaultSelectedKeys="@(new[] { currentPage })">
+    <MenuItem Key="home" Icon="@IconType.Outline.Home">
+        <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+    </MenuItem>
+    <MenuItem Key="student" Icon="@IconType.Outline.User">
+        <NavLink href="/student">Students</NavLink>
+    </MenuItem>
+    <MenuItem Key="class" Icon="@IconType.Outline.Team">
+        <NavLink href="/class">Classes</NavLink>
+    </MenuItem>
+    <MenuItem Key="teacher" Icon="@IconType.Outline.UserAdd">
+        <NavLink href="/teacher">Teachers</NavLink>
+    </MenuItem>
+</Menu>
+
+@code {
+    private string currentPage = "home";
+
+    protected override void OnInitialized()
+    {
+        var uri = NavigationManager.Uri;
+        if (uri.Contains("/student"))
+            currentPage = "student";
+        else if (uri.Contains("/class"))
+            currentPage = "class";
+        else if (uri.Contains("/teacher"))
+            currentPage = "teacher";
+        else
+            currentPage = "home";
+    }
+
+    [Inject] private NavigationManager NavigationManager { get; set; } = default!;
+}

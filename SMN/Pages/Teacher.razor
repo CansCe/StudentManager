@@ -1,0 +1,158 @@
+@page "/teacher"
+@using AntDesign
+@using SMN.Common.Dtos.Teacher
+@using SMN.Common.IServices
+
+<Breadcrumb Style="margin-bottom: 16px;">
+    <BreadcrumbItem>Home</BreadcrumbItem>
+    <BreadcrumbItem>Teachers</BreadcrumbItem>
+</Breadcrumb>
+
+<Card Style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 500;">Teacher Management</h2>
+    <p style="margin: 0; color: rgba(0, 0, 0, 0.45);">Manage teacher information</p>
+</Card>
+
+<Card Style="margin-top: 16px;">
+        <Space Direction="SpaceDirection.Vertical" Style="width: 100%;" Size="@SpaceSize.Large">
+        <Row Gutter="16">
+            <Col Span="18">
+                <Input SearchPlaceholder="Search teachers..."
+                       AllowClear="true"
+                       @bind-Value="searchTerm"
+                       OnSearch="OnSearch"
+                       Style="width: 100%;" />
+            </Col>
+            <Col Span="6" Style="text-align: right;">
+                <Button Type="ButtonType.Primary" Icon="@IconType.Outline.Plus" OnClick="RefreshData">
+                    Refresh
+                </Button>
+            </Col>
+        </Row>
+
+        <Table TItem="TeacherDto"
+               DataSource="@filteredTeachers"
+               Bordered="true"
+               Loading="@loading"
+               Size="TableSize.Middle">
+            <Column @bind-Field="@context.Id" Title="ID" Width="80px" />
+            <Column @bind-Field="@context.FullName" Title="Full Name" />
+            <Column @bind-Field="@context.DateOfBirth" Title="Date of Birth" Format="yyyy-MM-dd" />
+            <ActionColumn Title="Actions" Width="150px">
+                <Button Type="ButtonType.Link" 
+                        Size="ButtonSize.Small" 
+                        Icon="@IconType.Outline.BarChart" 
+                        OnClick="@(() => ShowStatistics(context))">
+                    Statistics
+                </Button>
+            </ActionColumn>
+        </Table>
+    </Space>
+</Card>
+
+<Modal Title="Teacher Statistics"
+       @bind-Visible="statisticsVisible"
+       Footer="null"
+       Width="600">
+    @if (selectedTeacher != null && statistics != null)
+    {
+        <div>
+            <h4>@selectedTeacher.FullName</h4>
+            <Table TItem="StudentStatisticsDto"
+                   DataSource="@statistics"
+                   Bordered="true"
+                   Size="TableSize.Small">
+                <Column @bind-Field="@context.ClassName" Title="Class Name" />
+                <Column @bind-Field="@context.StudentCount" Title="Number of Students" />
+            </Table>
+        </div>
+    }
+</Modal>
+
+@code {
+    [Inject] SMN.Common.IServices.ITeacherGrpcService TeacherService { get; set; } = default!;
+    [Inject] NotificationService Notification { get; set; } = default!;
+
+    private List<TeacherDto> teachers = new();
+    private List<TeacherDto> filteredTeachers = new();
+    private List<StudentStatisticsDto> statistics = new();
+    private TeacherDto? selectedTeacher;
+    private bool loading = false;
+    private bool statisticsVisible = false;
+    private string searchTerm = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTeachers();
+    }
+
+    private async Task LoadTeachers()
+    {
+        try
+        {
+            loading = true;
+            StateHasChanged();
+
+            teachers = await TeacherService.GetAllTeachersAsync() ?? new();
+            filteredTeachers = teachers;
+        }
+        catch (Exception ex)
+        {
+            await Notification.Error(new NotificationConfig
+            {
+                Message = "Error",
+                Description = $"Failed to load teachers: {ex.Message}"
+            });
+        }
+        finally
+        {
+            loading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task OnSearch(string value)
+    {
+        searchTerm = value;
+        if (string.IsNullOrWhiteSpace(searchTerm))
+        {
+            filteredTeachers = teachers;
+        }
+        else
+        {
+            filteredTeachers = teachers.Where(t => 
+                t.FullName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+            ).ToList();
+        }
+        StateHasChanged();
+    }
+
+    private async Task RefreshData()
+    {
+        await LoadTeachers();
+        await Notification.Success(new NotificationConfig
+        {
+            Message = "Success",
+            Description = "Data refreshed successfully"
+        });
+    }
+
+    private async Task ShowStatistics(TeacherDto teacher)
+    {
+        try
+        {
+            selectedTeacher = teacher;
+            statistics = await TeacherService.GetTeacherStatisticsAsync(teacher.Id.ToString()) ?? new();
+            statisticsVisible = true;
+        }
+        catch (Exception ex)
+        {
+            await Notification.Error(new NotificationConfig
+            {
+                Message = "Error",
+                Description = $"Failed to load statistics: {ex.Message}"
+            });
+        }
+    }
+}
+

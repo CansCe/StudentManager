@@ -1,0 +1,224 @@
+@page "/student/edit/{StudentId:int}"
+@rendermode InteractiveServer
+@using AntDesign
+@using SMN.Common.Dtos.Class
+@using SMN.Common.Dtos.Student
+@using SMN.Common.IServices
+@using Microsoft.AspNetCore.Components.Routing
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<Breadcrumb Style="margin-bottom: 16px;">
+    <BreadcrumbItem>
+        <NavLink href="/student">Students</NavLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>Edit Student</BreadcrumbItem>
+</Breadcrumb>
+
+<Card>
+    <h2 style="margin: 0 0 16px 0; font-size: 20px; font-weight: 500;">Edit Student</h2>
+    
+    @if (loading && updatingStudent == null)
+    {
+        <div style="text-align: center; padding: 40px;">
+            <Spin Size="SpinSize.Large" />
+        </div>
+    }
+    else if (updatingStudent != null)
+    {
+        <Form Model="@updatingStudent" Layout="FormLayout.Vertical" LabelColSpan="6" WrapperColSpan="18">
+            <FormItem Label="Full Name" Required="true">
+                <Input @bind-Value="updatingStudent.FullName" Placeholder="Enter full name" />
+            </FormItem>
+            
+            <FormItem Label="Date of Birth" Required="true">
+                <DatePicker @bind-Value="updatingStudent.DateOfBirth" Style="width: 100%;" />
+            </FormItem>
+            
+            <FormItem Label="Address" Required="true">
+                <Input @bind-Value="updatingStudent.Address" 
+                       Placeholder="Enter address"
+                       TextArea="true"
+                       Rows="3" />
+            </FormItem>
+            
+            <FormItem Label="Class" Required="true">
+                <Select TItem="ClassDto"
+                        TItemValue="int?"
+                        DataSource="@_classSelect"
+                        @bind-Value="@updatingStudent.ClassId"
+                        LabelName="@nameof(ClassDto.ClassName)"
+                        ValueName="@nameof(ClassDto.Id)"
+                        Placeholder="Select a class"
+                        Style="width: 100%;" />
+            </FormItem>
+            
+            <FormItem WrapperColOffset="6" WrapperColSpan="18">
+                <Space>
+                    <Button Type="ButtonType.Primary" OnClick="@HandleSubmit" Loading="@submitting">
+                        Update
+                    </Button>
+                    <Button OnClick="@Cancel">
+                        Cancel
+                    </Button>
+                </Space>
+            </FormItem>
+        </Form>
+    }
+</Card>
+
+@code {
+    [Parameter] public int StudentId { get; set; }
+    
+    [Inject] IStudentGrpcService StudentService { get; set; } = default!;
+    [Inject] IClassGrpcService ClassService { get; set; } = default!;
+    [Inject] NotificationService Notification { get; set; } = default!;
+    [Inject] NavigationManager Navigation { get; set; } = default!;
+
+    private UpdateStudentRequest? updatingStudent;
+    private List<ClassDto> _classSelect = new();
+    private bool loading = true;
+    private bool submitting = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Load classes
+            var classes = await ClassService.GetAllClassesAsync();
+            _classSelect = classes?.Data?.ToList() ?? new List<ClassDto>();
+
+            // Load student data
+            var studentResponse = await StudentService.GetStudentByIdAsync(StudentId.ToString());
+            
+            if (studentResponse?.Data != null)
+            {
+                var student = studentResponse.Data;
+                updatingStudent = new UpdateStudentRequest
+                {
+                    Id = student.Id,
+                    FullName = student.FullName ?? string.Empty,
+                    DateOfBirth = student.DateOfBirth,
+                    Address = student.Address ?? string.Empty,
+                    ClassId = student.ClassId,
+                };
+            }
+            else
+            {
+                await Notification.Open(new NotificationConfig()
+                {
+                    Message = "Error",
+                    Description = "Student not found"
+                });
+                Navigation.NavigateTo("/student");
+            }
+        }
+        catch (Exception ex)
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Error",
+                Description = $"Failed to load data: {ex.Message}"
+            });
+        }
+        finally
+        {
+            loading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        if (updatingStudent == null)
+        {
+            return;
+        }
+
+        // Basic validation
+        if (string.IsNullOrWhiteSpace(updatingStudent.FullName))
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Full Name is required"
+            });
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(updatingStudent.Address))
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Address is required"
+            });
+            return;
+        }
+
+        if (updatingStudent.DateOfBirth == default(DateTime))
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Date of Birth is required"
+            });
+            return;
+        }
+
+        if (!updatingStudent.ClassId.HasValue)
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "Validation Error",
+                Description = "Class is required"
+            });
+            return;
+        }
+
+        submitting = true;
+        StateHasChanged();
+
+        try
+        {
+            var response = await StudentService.UpdateStudentAsync(updatingStudent);
+
+            if (response != null && response.Data != null)
+            {
+                await Notification.Open(new NotificationConfig()
+                {
+                    Message = "Success",
+                    Description = response.Message ?? "Student updated successfully"
+                });
+                Navigation.NavigateTo("/student");
+            }
+            else
+            {
+                var errorMessage = response?.Message ?? "Failed to update student";
+                await Notification.Open(new NotificationConfig()
+                {
+                    Message = "Error",
+                    Description = errorMessage
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            await Notification.Open(new NotificationConfig()
+            {
+                Message = "System Error",
+                Description = $"Failed to update student: {ex.Message}"
+            });
+        }
+        finally
+        {
+            submitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/student");
+    }
+}
+

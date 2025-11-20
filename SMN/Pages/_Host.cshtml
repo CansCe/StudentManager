@@ -1,0 +1,10 @@
+@page "/"
+@namespace SMN.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using SMN.Components
+@{
+    Layout = "_Layout";
+}
+
+<component type="typeof(SMN.Components.App)" render-mode="ServerPrerendered" />
+

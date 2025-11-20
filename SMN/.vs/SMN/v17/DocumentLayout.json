@@ -1,0 +1,174 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Projects\\SMN\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\class.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\class.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\student.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\student.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\components\\createstudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\components\\createstudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\components\\updatestudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\components\\updatestudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\smn.common.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Pages\\Home.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Home.razor",
+              "RelativeToolTip": "Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T10:31:38.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Class.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Class.razor",
+              "RelativeDocumentMoniker": "Pages\\Class.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Class.razor",
+              "RelativeToolTip": "Pages\\Class.razor",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAwwFcAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T10:23:31.5Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Host.cshtml",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\_Host.cshtml",
+              "RelativeDocumentMoniker": "Pages\\_Host.cshtml",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\_Host.cshtml",
+              "RelativeToolTip": "Pages\\_Host.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T10:20:26.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Projects\\SMN\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T10:20:59.303Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Student.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Student.razor",
+              "RelativeDocumentMoniker": "Pages\\Student.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Student.razor",
+              "RelativeToolTip": "Pages\\Student.razor",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAAAFUAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T10:20:34.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CreateStudent.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Components\\CreateStudent.razor",
+              "RelativeDocumentMoniker": "Pages\\Components\\CreateStudent.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Components\\CreateStudent.razor",
+              "RelativeToolTip": "Pages\\Components\\CreateStudent.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T10:20:30.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UpdateStudent.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Components\\UpdateStudent.razor",
+              "RelativeDocumentMoniker": "Pages\\Components\\UpdateStudent.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Components\\UpdateStudent.razor",
+              "RelativeToolTip": "Pages\\Components\\UpdateStudent.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T10:20:30.041Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SMN.Common.csproj",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\SMN.Common.csproj",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\SMN.Common.csproj",
+              "ToolTip": "C:\\Projects\\SMN.Common\\SMN.Common.csproj",
+              "RelativeToolTip": "..\\SMN.Common\\SMN.Common.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-20T10:09:38.967Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1498,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

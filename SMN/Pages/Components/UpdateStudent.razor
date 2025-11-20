@@ -1,0 +1,100 @@
+@using AntDesign
+@using SMN.Common.Dtos.Class
+@using SMN.Common.Dtos.Student
+
+<Drawer Title='@("Edit Student")'
+        Width="400"
+        Closable="true"
+        MaskClosable="true"
+        @bind-Visible="visibleUpdateDrawer"
+        Placement="DrawerPlacement.Right"
+        OnClose="OnCloseUpdateDrawer">
+    <Form Model="@updatingStudent" Layout="FormLayout.Vertical" LabelColSpan="8" WrapperColSpan="16">
+        <FormItem Label="Full Name" Required="true">
+            <Input @bind-Value="updatingStudent.FullName" Placeholder="Enter full name" />
+        </FormItem>
+        <FormItem Label="Date of Birth" Required="true">
+            <DatePicker @bind-Value="updatingStudent.DateOfBirth" Style="width: 100%;" />
+        </FormItem>
+        <FormItem Label="Address" Required="true">
+            <Input @bind-Value="updatingStudent.Address" 
+                   Placeholder="Enter address"
+                   TextArea="true"
+                   Rows="3" />
+        </FormItem>
+        <FormItem Label="Class" Required="true">
+            <Select TItem="ClassDto"
+                    TItemValue="int?"
+                    DataSource="@_classSelect"
+                    @bind-Value="@updatingStudent.ClassId"
+                    LabelName="@nameof(ClassDto.ClassName)"
+                    ValueName="@nameof(ClassDto.Id)"
+                    Placeholder="Select a class"
+                    Style="width: 100%;" />
+        </FormItem>
+        <FormItem WrapperColOffset="8" WrapperColSpan="16">
+            <Space>
+                <Button Type="ButtonType.Primary" OnClick="HandleUpdateInternal" Loading="@loading">
+                    Update
+                </Button>
+                <Button OnClick="OnCloseUpdateDrawer">Cancel</Button>
+            </Space>
+        </FormItem>
+    </Form>
+</Drawer>
+
+@code {
+    [Parameter] public UpdateStudentRequest? updatingStudent { get; set; }
+    [Parameter] public EventCallback HandleUpdate { get; set; }
+    [Parameter] public EventCallback OnCloseUpdateDrawer { get; set; }
+    [Parameter] public bool visibleUpdateDrawer { get; set; }
+    [Parameter] public List<ClassDto> _classSelect { get; set; } = new();
+
+    private bool loading = false;
+
+    private async Task HandleUpdateInternal()
+    {
+        if (updatingStudent == null)
+        {
+            return;
+        }
+
+        // Basic validation
+        if (string.IsNullOrWhiteSpace(updatingStudent.FullName))
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(updatingStudent.Address))
+        {
+            return;
+        }
+
+        if (updatingStudent.DateOfBirth == default(DateTime))
+        {
+            return;
+        }
+
+        if (!updatingStudent.ClassId.HasValue)
+        {
+            return;
+        }
+
+        loading = true;
+        StateHasChanged();
+        
+        try
+        {
+            await HandleUpdate.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error in HandleUpdateInternal: {ex.Message}");
+        }
+        finally
+        {
+            loading = false;
+            StateHasChanged();
+        }
+    }
+}

@@ -1,0 +1,111 @@
+@page "/class"
+@using AntDesign
+@using SMN.Common.Dtos.Class
+@using SMN.Common.IServices
+
+<Breadcrumb Style="margin-bottom: 16px;">
+    <BreadcrumbItem>Home</BreadcrumbItem>
+    <BreadcrumbItem>Classes</BreadcrumbItem>
+</Breadcrumb>
+
+<Card Style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 500;">Class Management</h2>
+    <p style="margin: 0; color: rgba(0, 0, 0, 0.45);">Manage class information</p>
+</Card>
+
+<Card Style="margin-top: 16px;">
+        <Space Direction="SpaceDirection.Vertical" Style="width: 100%;" Size="@SpaceSize.Large">
+        <Row Gutter="16">
+            <Col Span="18">
+                <Input SearchPlaceholder="Search classes..."
+                       AllowClear="true"
+                       @bind-Value="searchTerm"
+                       OnSearch="OnSearch"
+                       Style="width: 100%;" />
+            </Col>
+            <Col Span="6" Style="text-align: right;">
+                <Button Type="ButtonType.Primary" Icon="@IconType.Outline.Plus" OnClick="RefreshData">
+                    Refresh
+                </Button>
+            </Col>
+        </Row>
+
+        <Table TItem="ClassDto"
+               DataSource="@classes"
+               Bordered="true"
+               Loading="@loading"
+               Size="TableSize.Middle">
+            <Column @bind-Field="@context.ClassName" Title="Class Name" />
+            <Column @bind-Field="@context.Subject" Title="Subject" />
+            <Column @bind-Field="@context.TeacherName" Title="Teacher" />
+            <Column @bind-Field="@context.StudentCount" Title="Students" />
+        </Table>
+    </Space>
+</Card>
+
+@code {
+    [Inject] SMN.Common.IServices.IClassGrpcService ClassService { get; set; } = default!;
+    [Inject] NotificationService Notification { get; set; } = default!;
+
+    private List<ClassDto> classes = new();
+    private bool loading = false;
+    private string searchTerm = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadClasses();
+    }
+
+    private async Task LoadClasses()
+    {
+        try
+        {
+            loading = true;
+            StateHasChanged();
+
+            var response = await ClassService.GetAllClassesAsync();
+            if (response?.Data != null)
+            {
+                classes = response.Data;
+                if (!string.IsNullOrWhiteSpace(searchTerm))
+                {
+                    classes = classes.Where(c => 
+                        c.ClassName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                        c.Subject.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                        c.TeacherName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+                    ).ToList();
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            await Notification.Error(new NotificationConfig
+            {
+                Message = "Error",
+                Description = $"Failed to load classes: {ex.Message}"
+            });
+        }
+        finally
+        {
+            loading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task OnSearch(string value)
+    {
+        searchTerm = value;
+        await LoadClasses();
+    }
+
+    private async Task RefreshData()
+    {
+        await LoadClasses();
+        await Notification.Success(new NotificationConfig
+        {
+            Message = "Success",
+            Description = "Data refreshed successfully"
+        });
+    }
+}
+

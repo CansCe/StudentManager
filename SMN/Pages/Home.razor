@@ -1,0 +1,108 @@
+@page "/"
+@using AntDesign
+@using SMN.Common.IServices
+@using Microsoft.AspNetCore.Components.Routing
+@inject SMN.Common.IServices.IStudentGrpcService StudentService
+@inject SMN.Common.IServices.IClassGrpcService ClassService
+@inject SMN.Common.IServices.ITeacherGrpcService TeacherService
+
+<Breadcrumb Style="margin-bottom: 16px;">
+    <BreadcrumbItem>Home</BreadcrumbItem>
+</Breadcrumb>
+
+<Card>
+    <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 500;">Dashboard</h2>
+    <p style="margin: 0; color: rgba(0, 0, 0, 0.45);">Student Management System Overview</p>
+</Card>
+
+<Row Gutter="16" Style="margin-top: 16px;">
+    <Col Span="6">
+        <Card>
+            <Statistic Title="Total Students" Value="@studentCount" 
+                      Prefix="@IconType.Outline.User" 
+                      ValueStyle="color: #3f8600;" />
+        </Card>
+    </Col>
+    <Col Span="6">
+        <Card>
+            <Statistic Title="Total Classes" Value="@classCount" 
+                      Prefix="@IconType.Outline.Team" 
+                      ValueStyle="color: #1890ff;" />
+        </Card>
+    </Col>
+    <Col Span="6">
+        <Card>
+            <Statistic Title="Total Teachers" Value="@teacherCount" 
+                      Prefix="@IconType.Outline.UserAdd" 
+                      ValueStyle="color: #cf1322;" />
+        </Card>
+    </Col>
+    <Col Span="6">
+        <Card>
+            <Statistic Title="Active Classes" Value="@activeClasses" 
+                      Prefix="@IconType.Outline.CheckCircle" 
+                      ValueStyle="color: #722ed1;" />
+        </Card>
+    </Col>
+</Row>
+
+<Row Gutter="16" Style="margin-top: 16px;">
+    <Col Span="24">
+        <Card Title="Quick Actions">
+            <Space Size="@SpaceSize.Large">
+                <NavLink href="/student">
+                    <Button Type="ButtonType.Primary" Size="ButtonSize.Large" Icon="@IconType.Outline.User">
+                        Manage Students
+                    </Button>
+                </NavLink>
+                <NavLink href="/class">
+                    <Button Type="ButtonType.Default" Size="ButtonSize.Large" Icon="@IconType.Outline.Team">
+                        Manage Classes
+                    </Button>
+                </NavLink>
+                <NavLink href="/teacher">
+                    <Button Type="ButtonType.Default" Size="ButtonSize.Large" Icon="@IconType.Outline.UserAdd">
+                        Manage Teachers
+                    </Button>
+                </NavLink>
+            </Space>
+        </Card>
+    </Col>
+</Row>
+
+@code {
+    private int studentCount = 0;
+    private int classCount = 0;
+    private int teacherCount = 0;
+    private int activeClasses = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStatistics();
+    }
+
+    private async Task LoadStatistics()
+    {
+        try
+        {
+            var students = await StudentService.GetAllStudentsAsync(new SMN.Common.Dtos.Student.StudentRequest 
+            { 
+                PageNumber = 1, 
+                PageSize = 1 
+            });
+            studentCount = students?.Data?.TotalCount ?? 0;
+
+            var classes = await ClassService.GetAllClassesAsync();
+            classCount = classes?.Data?.Count ?? 0;
+            activeClasses = classCount;
+
+            var teachers = await TeacherService.GetAllTeachersAsync();
+            teacherCount = teachers?.Count ?? 0;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading statistics: {ex.Message}");
+        }
+    }
+}
+

@@ -1,0 +1,102 @@
+@using AntDesign
+@using SMN.Common.Dtos.Class
+@using SMN.Common.Dtos.Student
+
+<Drawer Title='@("Add New Student")'
+        Width="400"
+        Closable="true"
+        MaskClosable="true"
+        @bind-Visible="visibleCreateDrawer"
+        Placement="DrawerPlacement.Right"
+        OnClose="OnCloseCreateDrawer">
+    <Form @ref="formRef" Model="@creatingStudent" Layout="FormLayout.Vertical" LabelColSpan="8" WrapperColSpan="16">
+        <FormItem Label="Full Name" Required="true">
+            <Input @bind-Value="creatingStudent.FullName" Placeholder="Enter full name" />
+        </FormItem>
+        <FormItem Label="Date of Birth" Required="true">
+            <DatePicker @bind-Value="creatingStudent.DateOfBirth" Style="width: 100%;" />
+        </FormItem>
+        <FormItem Label="Address" Required="true">
+            <Input @bind-Value="creatingStudent.Address" 
+                   Placeholder="Enter address"
+                   TextArea="true"
+                   Rows="3" />
+        </FormItem>
+        <FormItem Label="Class" Required="true">
+            <Select TItem="ClassDto"
+                    TItemValue="int?"
+                    DataSource="@_classSelect"
+                    @bind-Value="@creatingStudent.ClassId"
+                    LabelName="@nameof(ClassDto.ClassName)"
+                    ValueName="@nameof(ClassDto.Id)"
+                    Placeholder="Select a class"
+                    Style="width: 100%;" />
+        </FormItem>
+        <FormItem WrapperColOffset="8" WrapperColSpan="16">
+            <Space>
+                <Button Type="ButtonType.Primary" OnClick="HandleCreateInternal" Loading="@loading">
+                    Submit
+                </Button>
+                <Button OnClick="OnCloseCreateDrawer">Cancel</Button>
+            </Space>
+        </FormItem>
+    </Form>
+</Drawer>
+
+@code {
+    [Parameter] public CreateStudentRequest? creatingStudent { get; set; }
+    [Parameter] public EventCallback HandleCreate { get; set; }
+    [Parameter] public EventCallback OnCloseCreateDrawer { get; set; }
+    [Parameter] public bool visibleCreateDrawer { get; set; }
+    [Parameter] public List<ClassDto> _classSelect { get; set; } = new();
+
+    private Form<CreateStudentRequest> formRef = default!;
+    private bool loading = false;
+
+    private async Task HandleCreateInternal()
+    {
+        if (creatingStudent == null)
+        {
+            return;
+        }
+
+        // Basic validation with user feedback
+        if (string.IsNullOrWhiteSpace(creatingStudent.FullName))
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(creatingStudent.Address))
+        {
+            return;
+        }
+
+        if (creatingStudent.DateOfBirth == default(DateTime))
+        {
+            return;
+        }
+
+        if (!creatingStudent.ClassId.HasValue)
+        {
+            return;
+        }
+
+        loading = true;
+        StateHasChanged();
+        
+        try
+        {
+            await HandleCreate.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            // Error is handled in HandleCreate, but we ensure loading state is reset
+            Console.WriteLine($"Error in HandleCreateInternal: {ex.Message}");
+        }
+        finally
+        {
+            loading = false;
+            StateHasChanged();
+        }
+    }
+}
