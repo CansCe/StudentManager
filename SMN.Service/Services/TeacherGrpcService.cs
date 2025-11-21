@@ -5,7 +5,7 @@ using SMN.NHibernate.UnitOfWork;
 
 namespace SMN.Service.Services
 {
-   public class TeacherGrpcService : ITeacherGrpcService
+    public class TeacherGrpcService : ITeacherGrpcService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -26,10 +26,15 @@ namespace SMN.Service.Services
 
         public async Task<List<StudentStatisticsDto>> GetTeacherStatisticsAsync(string teacherId)
         {
-            var query = await _unitOfWork.Teacher.GetByIdAsync(int.Parse(teacherId));
-            var countClassOfTeacher = query.Classes.Count();
+            var query = await _unitOfWork.Teacher.GetByIdWithClassesAndStudentsAsync(int.Parse(teacherId));
+            if (query == null)
+            {
+                return new List<StudentStatisticsDto>();
+            }
+
+            var countClassOfTeacher = query.Classes?.Count() ?? 0;
             var chartTeacher = new List<StudentStatisticsDto>();
-            if (countClassOfTeacher > 0)
+            if (countClassOfTeacher > 0 && query.Classes != null)
             {
                 foreach (var item in query.Classes)
                 {
@@ -37,7 +42,7 @@ namespace SMN.Service.Services
                     {
                         TeacherId = item.TeacherId,
                         ClassName = item.ClassName,
-                        StudentCount = item.Students.Count(),
+                        StudentCount = item.Students?.Count() ?? 0,
                     };
                     chartTeacher.Add(chartDto);
                 }

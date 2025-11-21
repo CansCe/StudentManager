@@ -2,6 +2,6 @@
 <Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <Import Project="$(NuGetPackageRoot)system.text.json\10.0.0\buildTransitive\net8.0\System.Text.Json.targets" Condition="Exists('$(NuGetPackageRoot)system.text.json\10.0.0\buildTransitive\net8.0\System.Text.Json.targets')" />
-    <Import Project="$(NuGetPackageRoot)antdesign\1.5.0\build\AntDesign.targets" Condition="Exists('$(NuGetPackageRoot)antdesign\1.5.0\build\AntDesign.targets')" />
+    <Import Project="$(NuGetPackageRoot)antdesign\2.0.0-nightly-250526143149\build\AntDesign.targets" Condition="Exists('$(NuGetPackageRoot)antdesign\2.0.0-nightly-250526143149\build\AntDesign.targets')" />
   </ImportGroup>
 </Project>

@@ -14,6 +14,9 @@
     <MenuItem Key="teacher" Icon="@IconType.Outline.UserAdd">
         <NavLink href="/teacher">Teachers</NavLink>
     </MenuItem>
+    <MenuItem Key="chart" Icon="@IconType.Outline.BarChart">
+        <NavLink href="/chart">Charts</NavLink>
+    </MenuItem>
 </Menu>
 
 @code {
@@ -28,6 +31,8 @@
             currentPage = "class";
         else if (uri.Contains("/teacher"))
             currentPage = "teacher";
+        else if (uri.Contains("/chart"))
+            currentPage = "chart";
         else
             currentPage = "home";
     }

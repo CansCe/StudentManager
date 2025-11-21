@@ -1,12 +1,7 @@
 using NHibernate;
+using NHibernate.Linq;
 using SMN.Common.Models;
 using SMN.NHibernate.IRepositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using NHibernate.Linq;
 using ISession = NHibernate.ISession;
 
 namespace SMN.NHibernate.Repositories

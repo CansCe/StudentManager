@@ -1,11 +1,5 @@
-using FluentNHibernate.Conventions.Inspections;
 using FluentNHibernate.Mapping;
 using SMN.Common.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SMN.NHibernate.Mappings
 {
@@ -19,8 +13,9 @@ namespace SMN.NHibernate.Mappings
             Map(x => x.FullName).Column("FullName");
             Map(x => x.DateOfBirth).Column("DateOfBirth");
             Map(x => x.Address).Column("Address");
+            Map(x => x.Score).Column("Score").Nullable();
 
-            References(x => x.Class).Column("ClassId").Not.Nullable();
+            References(x => x.Class).Column("ClassId").Not.Nullable().LazyLoad();
         }
     }
 }

@@ -20,12 +20,20 @@
 <Card Style="margin-top: 16px;">
         <Space Direction="SpaceDirection.Vertical" Style="width: 100%;" Size="@SpaceSize.Large">
         <Row Gutter="16">
-            <Col Span="12">
-                <Input SearchPlaceholder="Search by name, ID, or address..."
+            <Col Span="10">
+                <Input Placeholder="Search by name, ID, address, or score..."
                        AllowClear="true"
                        @bind-Value="searchTerm"
-                       OnSearch="OnSearch"
+                       @onkeypress="@(async (e) => { if (e.Key == "Enter") await OnSearch(); })"
                        Style="width: 100%;" />
+            </Col>
+            <Col Span="4">
+                <Button Type="ButtonType.Primary" 
+                        Icon="@IconType.Outline.Search" 
+                        OnClick="OnSearch"
+                        Style="width: 100%;">
+                    Search
+                </Button>
             </Col>
             <Col Span="6">
                 <Select TItem="ClassDto"
@@ -39,8 +47,13 @@
                         Style="width: 100%;"
                         OnSelectedItemChanged="OnSelectedItemChangedHandler" />
             </Col>
-            <Col Span="6" Style="text-align: right;">
+            <Col Span="4" Style="text-align: right;">
                 <Space>
+                    <NavLink href="/chart">
+                        <Button Type="ButtonType.Default" Icon="@IconType.Outline.BarChart">
+                            Charts
+                        </Button>
+                    </NavLink>
                     <NavLink href="/student/add">
                         <Button Type="ButtonType.Primary" Icon="@IconType.Outline.Plus">
                             Add Student
@@ -65,6 +78,7 @@
             <Column @bind-Field="@context.Address" Title="Address" />
             <Column @bind-Field="@context.ClassName" Title="Class" />
             <Column @bind-Field="@context.Subject" Title="Subject" />
+            <Column @bind-Field="@context.Score" Title="Score" Format="F2" />
             <ActionColumn Title="Actions" Width="150px">
                 <Space>
                     <NavLink href="@($"/student/edit/{context.Id}")">
@@ -92,7 +106,9 @@
                        ShowSizeChanger="true"
                        Total="@totalStudent"
                        OnChange="OnPageChanged"
-                       OnShowSizeChange="OnPageSizeChanged" />
+                       OnShowSizeChange="OnPageSizeChanged"
+                       ShowQuickJumper="false"
+                       Simple="false" />
         </div>
     </Space>
 </Card>

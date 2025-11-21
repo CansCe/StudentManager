@@ -1,10 +1,9 @@
 using AntDesign;
-using Grpc.Core;
 using Microsoft.AspNetCore.Components;
 using SMN.Common.Dtos.Class;
 using SMN.Common.Dtos.Student;
 using SMN.Common.IServices;
-using System.Linq;
+
 
 namespace SMN.Pages
 {
@@ -56,8 +55,8 @@ namespace SMN.Pages
             {
                 loading = true;
                 StateHasChanged();
-                
-                var request = new StudentRequest { PageNumber = pageNumber, PageSize = pageSize, SearchTerm = searchTerm, Sort = isSortedAscending , ClassId = _selectedValue };
+
+                var request = new StudentRequest { PageNumber = pageNumber, PageSize = pageSize, SearchTerm = searchTerm, Sort = isSortedAscending, ClassId = _selectedValue };
 
                 var response = await studentService.GetAllStudentsAsync(request);
 
@@ -109,8 +108,8 @@ namespace SMN.Pages
         }
         private async Task OnPageSizeChanged(PaginationEventArgs args)
         {
-            pageSize = args.PageSize;  
-            pageNumber = 1;            
+            pageSize = args.PageSize;
+            pageNumber = 1;
             await LoadStudentsAsync();
         }
 
@@ -166,6 +165,12 @@ namespace SMN.Pages
             {
                 await LoadStudentsAsync();
             }
+        }
+
+        private async Task OnSearch()
+        {
+            pageNumber = 1;
+            await LoadStudentsAsync();
         }
 
         private async Task OnSearch(string value)

@@ -1,10 +1,5 @@
 using FluentNHibernate.Mapping;
 using SMN.Common.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SMN.NHibernate.Mappings
 {
@@ -23,7 +18,7 @@ namespace SMN.NHibernate.Mappings
             HasMany(x => x.Students)
                 .KeyColumn("ClassId")
                 .Inverse()
-                .Cascade.All();
+                .Cascade.All().LazyLoad();
         }
     }
 }

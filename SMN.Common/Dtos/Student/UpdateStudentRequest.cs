@@ -1,10 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SMN.Common.Dtos.Student
 {
@@ -12,7 +7,7 @@ namespace SMN.Common.Dtos.Student
     public class UpdateStudentRequest
     {
         [DataMember(Order = 1)]
-        public int Id { get; set; } 
+        public int Id { get; set; }
 
         [DataMember(Order = 2)]
         [Required(ErrorMessage = "Full name is required.")]
@@ -21,7 +16,7 @@ namespace SMN.Common.Dtos.Student
 
         [DataMember(Order = 3)]
         [Required(ErrorMessage = "Date of birth is required.")]
-        [DataType(DataType.Date, ErrorMessage = "Invalid date of birth.")] 
+        [DataType(DataType.Date, ErrorMessage = "Invalid date of birth.")]
         public DateTime DateOfBirth { get; set; }
 
         [DataMember(Order = 4)]
@@ -32,6 +27,10 @@ namespace SMN.Common.Dtos.Student
         [DataMember(Order = 5)]
         [Required(ErrorMessage = "Class ID is required.")]
         public int? ClassId { get; set; }
+
+        [DataMember(Order = 6)]
+        [Range(0, 100, ErrorMessage = "Score must be between 0 and 100.")]
+        public decimal? Score { get; set; }
     }
 }
 

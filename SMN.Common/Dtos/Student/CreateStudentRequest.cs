@@ -1,10 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SMN.Common.Dtos.Student
 {
@@ -29,6 +24,10 @@ namespace SMN.Common.Dtos.Student
         [DataMember(Order = 4)]
         [Required(ErrorMessage = "Class ID is required.")]
         public int? ClassId { get; set; }
+
+        [DataMember(Order = 5)]
+        [Range(0, 100, ErrorMessage = "Score must be between 0 and 100.")]
+        public decimal? Score { get; set; }
     }
 }
 

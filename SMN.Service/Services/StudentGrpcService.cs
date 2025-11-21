@@ -31,7 +31,8 @@ namespace SMN.Service.Services
                 DateOfBirth = request.DateOfBirth,
                 FullName = request.FullName,
                 ClassId = request.ClassId,
-                Class = classEntity
+                Class = classEntity,
+                Score = request.Score
             };
 
             try
@@ -77,7 +78,8 @@ namespace SMN.Service.Services
                 && totalCount > 0
                 && request.PageNumber > 1)
             {
-                int lastPage = (int)Math.Ceiling((double)totalCount / Math.Max(1, request.PageSize));
+                // Calculate last page: (totalCount + pageSize - 1) / pageSize to avoid off-by-one errors
+                int lastPage = totalCount > 0 ? (totalCount + request.PageSize - 1) / request.PageSize : 1;
                 if (lastPage < 1) lastPage = 1;
 
                 if (lastPage != request.PageNumber)
@@ -106,7 +108,8 @@ namespace SMN.Service.Services
                 ? _mapper.Map<List<StudentDto>>(response.Data)
                 : new List<StudentDto>();
 
-            int totalPages = (int)Math.Ceiling((double)totalCount / Math.Max(1, request.PageSize));
+            // Calculate total pages: (totalCount + pageSize - 1) / pageSize to avoid off-by-one errors
+            int totalPages = totalCount > 0 ? (totalCount + request.PageSize - 1) / request.PageSize : 0;
 
             var pagedStudentDtos = new PagedResult<StudentDto>
             {
@@ -122,7 +125,7 @@ namespace SMN.Service.Services
 
         public async Task<ResponseWrapper<StudentDto?>> GetStudentByIdAsync(string studentId)
         {
-            var student = await _unitOfWork.Student.GetByIdAsync(int.Parse(studentId));
+            var student = await _unitOfWork.Student.GetByIdWithClassAsync(int.Parse(studentId));
             if (student == null)
             {
                 return new ResponseWrapper<StudentDto?>("Student does not exist", null!);
@@ -152,6 +155,7 @@ namespace SMN.Service.Services
             student.Address = request.Address;
             student.ClassId = request.ClassId;
             student.Class = classEntity;
+            student.Score = request.Score;
 
             await _unitOfWork.Student.UpdateAsync(student);
             await _unitOfWork.SaveChangesAsync();

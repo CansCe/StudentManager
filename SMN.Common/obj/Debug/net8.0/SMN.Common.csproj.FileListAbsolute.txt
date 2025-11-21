@@ -6,6 +6,7 @@ C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.GeneratedMSBuildEditorConfig.
 C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.AssemblyInfoInputs.cache
 C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.AssemblyInfo.cs
 C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.csproj.CoreCompileInputs.cache
+C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.sourcelink.json
 C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.dll
 C:\Projects\SMN.Common\obj\Debug\net8.0\refint\SMN.Common.dll
 C:\Projects\SMN.Common\obj\Debug\net8.0\SMN.Common.pdb

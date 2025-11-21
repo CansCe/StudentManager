@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AntDesign" Version="1.5.0" />
+    <PackageReference Include="AntDesign" Version="2.0.0-nightly-250526143149" />
     <PackageReference Include="AntDesign.Charts" Version="0.8.0" />
     <PackageReference Include="ClosedXML" Version="0.105.0" />
     <PackageReference Include="FluentNHibernate" Version="3.4.1" />

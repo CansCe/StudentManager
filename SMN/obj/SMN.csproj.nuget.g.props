@@ -17,7 +17,7 @@
     <Import Project="$(NuGetPackageRoot)microsoft.entityframeworkcore\8.0.14\buildTransitive\net8.0\Microsoft.EntityFrameworkCore.props" Condition="Exists('$(NuGetPackageRoot)microsoft.entityframeworkcore\8.0.14\buildTransitive\net8.0\Microsoft.EntityFrameworkCore.props')" />
     <Import Project="$(NuGetPackageRoot)microsoft.entityframeworkcore.design\8.0.14\build\net8.0\Microsoft.EntityFrameworkCore.Design.props" Condition="Exists('$(NuGetPackageRoot)microsoft.entityframeworkcore.design\8.0.14\build\net8.0\Microsoft.EntityFrameworkCore.Design.props')" />
     <Import Project="$(NuGetPackageRoot)antdesign.charts\0.8.0\buildTransitive\AntDesign.Charts.props" Condition="Exists('$(NuGetPackageRoot)antdesign.charts\0.8.0\buildTransitive\AntDesign.Charts.props')" />
-    <Import Project="$(NuGetPackageRoot)antdesign\1.5.0\buildTransitive\AntDesign.props" Condition="Exists('$(NuGetPackageRoot)antdesign\1.5.0\buildTransitive\AntDesign.props')" />
+    <Import Project="$(NuGetPackageRoot)antdesign\2.0.0-nightly-250526143149\buildTransitive\AntDesign.props" Condition="Exists('$(NuGetPackageRoot)antdesign\2.0.0-nightly-250526143149\buildTransitive\AntDesign.props')" />
   </ImportGroup>
   <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <PkgMicrosoft_CodeAnalysis_Analyzers Condition=" '$(PkgMicrosoft_CodeAnalysis_Analyzers)' == '' ">C:\Users\seawo\.nuget\packages\microsoft.codeanalysis.analyzers\3.3.3</PkgMicrosoft_CodeAnalysis_Analyzers>

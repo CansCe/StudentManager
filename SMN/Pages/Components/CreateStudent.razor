@@ -32,6 +32,15 @@
                     Placeholder="Select a class"
                     Style="width: 100%;" />
         </FormItem>
+        <FormItem Label="Score (0-100)">
+            <AntDesign.InputNumber TValue="decimal?"
+                         @bind-Value="creatingStudent.Score"
+                         Min="0"
+                         Max="100"
+                         Step="1"
+                         Placeholder="Enter score (optional)"
+                         Style="width: 100%;" />
+        </FormItem>
         <FormItem WrapperColOffset="8" WrapperColSpan="16">
             <Space>
                 <Button Type="ButtonType.Primary" OnClick="HandleCreateInternal" Loading="@loading">

@@ -3,45 +3,79 @@
   "WorkspaceRootPath": "C:\\Projects\\SMN\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{09A419C8-57C5-480F-84E8-9C4A5E154876}|..\\SMN.NHibernate\\SMN.NHibernate.csproj|c:\\projects\\smn.nhibernate\\mappings\\classmap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09A419C8-57C5-480F-84E8-9C4A5E154876}|..\\SMN.NHibernate\\SMN.NHibernate.csproj|c:\\projects\\smn.nhibernate\\mappings\\teachermap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09A419C8-57C5-480F-84E8-9C4A5E154876}|..\\SMN.NHibernate\\SMN.NHibernate.csproj|c:\\projects\\smn.nhibernate\\mappings\\studentmap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\chart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\chart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\class.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\class.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\student.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\student.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\class.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\class.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\components\\createstudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\components\\createstudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\student.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\student.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\components\\updatestudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\components\\updatestudent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|c:\\projects\\smn\\pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{644BBFA2-52F8-42AE-A8A2-AEDB29A17906}|SMN.csproj|solutionrelative:pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\smn.common.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\dtos\\student\\studentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\dtos\\student\\studentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\automapper\\automapperprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09A419C8-57C5-480F-84E8-9C4A5E154876}|..\\SMN.NHibernate\\SMN.NHibernate.csproj|c:\\projects\\smn.nhibernate\\irepositories\\iclassrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\dtos\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\dtos\\responsewrapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\iservices\\istudentgrpcservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{95DFEF70-0EE2-4DEF-A7AF-85A441169B30}|..\\SMN.Common\\SMN.Common.csproj|c:\\projects\\smn.common\\iservices\\iteachergrpcservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
     {
-      "Orientation": 0,
+      "Orientation": 1,
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "DockedHeight": 293,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -61,107 +95,259 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Home.razor",
-              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Home.razor",
-              "RelativeDocumentMoniker": "Pages\\Home.razor",
-              "ToolTip": "C:\\Projects\\SMN\\Pages\\Home.razor",
-              "RelativeToolTip": "Pages\\Home.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAABBAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAkwB4AAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-20T10:31:38.61Z",
+              "WhenOpened": "2025-11-21T04:07:58.812Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Class.razor",
-              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Class.razor",
-              "RelativeDocumentMoniker": "Pages\\Class.razor",
-              "ToolTip": "C:\\Projects\\SMN\\Pages\\Class.razor",
-              "RelativeToolTip": "Pages\\Class.razor",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAwwFcAAAAPAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "Chart.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Chart.razor",
+              "RelativeDocumentMoniker": "Pages\\Chart.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Chart.razor",
+              "RelativeToolTip": "Pages\\Chart.razor",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAADYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-20T10:23:31.5Z"
+              "WhenOpened": "2025-11-21T03:12:20.288Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 10,
               "Title": "_Host.cshtml",
               "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\_Host.cshtml",
               "RelativeDocumentMoniker": "Pages\\_Host.cshtml",
               "ToolTip": "C:\\Projects\\SMN\\Pages\\_Host.cshtml",
               "RelativeToolTip": "Pages\\_Host.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-20T10:20:26.901Z"
+              "WhenOpened": "2025-11-21T03:03:50.6Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Projects\\SMN\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Projects\\SMN\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "StudentMap.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.NHibernate\\Mappings\\StudentMap.cs",
+              "RelativeDocumentMoniker": "..\\SMN.NHibernate\\Mappings\\StudentMap.cs",
+              "ToolTip": "C:\\Projects\\SMN.NHibernate\\Mappings\\StudentMap.cs",
+              "RelativeToolTip": "..\\SMN.NHibernate\\Mappings\\StudentMap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T10:20:59.303Z"
+              "WhenOpened": "2025-11-21T02:40:46.146Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
+              "Title": "TeacherMap.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.NHibernate\\Mappings\\TeacherMap.cs",
+              "RelativeDocumentMoniker": "..\\SMN.NHibernate\\Mappings\\TeacherMap.cs",
+              "ToolTip": "C:\\Projects\\SMN.NHibernate\\Mappings\\TeacherMap.cs",
+              "RelativeToolTip": "..\\SMN.NHibernate\\Mappings\\TeacherMap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:40:50.655Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ClassMap.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.NHibernate\\Mappings\\ClassMap.cs",
+              "RelativeDocumentMoniker": "..\\SMN.NHibernate\\Mappings\\ClassMap.cs",
+              "ToolTip": "C:\\Projects\\SMN.NHibernate\\Mappings\\ClassMap.cs",
+              "RelativeToolTip": "..\\SMN.NHibernate\\Mappings\\ClassMap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:40:41.598Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Class.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Class.razor",
+              "RelativeDocumentMoniker": "Pages\\Class.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Class.razor",
+              "RelativeToolTip": "Pages\\Class.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-21T04:05:03.265Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "Student.razor",
               "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Student.razor",
               "RelativeDocumentMoniker": "Pages\\Student.razor",
               "ToolTip": "C:\\Projects\\SMN\\Pages\\Student.razor",
               "RelativeToolTip": "Pages\\Student.razor",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAAAFUAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-20T10:20:34.143Z"
+              "WhenOpened": "2025-11-21T04:06:49.543Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "CreateStudent.razor",
-              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Components\\CreateStudent.razor",
-              "RelativeDocumentMoniker": "Pages\\Components\\CreateStudent.razor",
-              "ToolTip": "C:\\Projects\\SMN\\Pages\\Components\\CreateStudent.razor",
-              "RelativeToolTip": "Pages\\Components\\CreateStudent.razor",
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Pages\\Home.razor",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Home.razor",
+              "RelativeToolTip": "Pages\\Home.razor",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-20T10:20:30.876Z"
+              "WhenOpened": "2025-11-21T04:06:56.535Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "UpdateStudent.razor",
-              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Components\\UpdateStudent.razor",
-              "RelativeDocumentMoniker": "Pages\\Components\\UpdateStudent.razor",
-              "ToolTip": "C:\\Projects\\SMN\\Pages\\Components\\UpdateStudent.razor",
-              "RelativeToolTip": "Pages\\Components\\UpdateStudent.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-20T10:20:30.041Z"
+              "DocumentIndex": 9,
+              "Title": "Student.razor.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Pages\\Student.razor.cs",
+              "RelativeDocumentMoniker": "Pages\\Student.razor.cs",
+              "ToolTip": "C:\\Projects\\SMN\\Pages\\Student.razor.cs",
+              "RelativeToolTip": "Pages\\Student.razor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:50:09.225Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "SMN.Common.csproj",
-              "DocumentMoniker": "C:\\Projects\\SMN.Common\\SMN.Common.csproj",
-              "RelativeDocumentMoniker": "..\\SMN.Common\\SMN.Common.csproj",
-              "ToolTip": "C:\\Projects\\SMN.Common\\SMN.Common.csproj",
-              "RelativeToolTip": "..\\SMN.Common\\SMN.Common.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-11-20T10:09:38.967Z"
+              "DocumentIndex": 12,
+              "Title": "StudentRequest.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\Dtos\\Student\\StudentRequest.cs",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\Dtos\\Student\\StudentRequest.cs",
+              "ToolTip": "C:\\Projects\\SMN.Common\\Dtos\\Student\\StudentRequest.cs",
+              "RelativeToolTip": "..\\SMN.Common\\Dtos\\Student\\StudentRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:41:56.201Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Projects\\SMN\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAAAEYAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T03:42:22.488Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "IClassRepository.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.NHibernate\\IRepositories\\IClassRepository.cs",
+              "RelativeDocumentMoniker": "..\\SMN.NHibernate\\IRepositories\\IClassRepository.cs",
+              "ToolTip": "C:\\Projects\\SMN.NHibernate\\IRepositories\\IClassRepository.cs",
+              "RelativeToolTip": "..\\SMN.NHibernate\\IRepositories\\IClassRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:41:00.744Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "PagedResult.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\Dtos\\PagedResult.cs",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\Dtos\\PagedResult.cs",
+              "ToolTip": "C:\\Projects\\SMN.Common\\Dtos\\PagedResult.cs",
+              "RelativeToolTip": "..\\SMN.Common\\Dtos\\PagedResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:40:59.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ResponseWrapper.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\Dtos\\ResponseWrapper.cs",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\Dtos\\ResponseWrapper.cs",
+              "ToolTip": "C:\\Projects\\SMN.Common\\Dtos\\ResponseWrapper.cs",
+              "RelativeToolTip": "..\\SMN.Common\\Dtos\\ResponseWrapper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:40:58.757Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "StudentDto.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\Dtos\\Student\\StudentDto.cs",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\Dtos\\Student\\StudentDto.cs",
+              "ToolTip": "C:\\Projects\\SMN.Common\\Dtos\\Student\\StudentDto.cs",
+              "RelativeToolTip": "..\\SMN.Common\\Dtos\\Student\\StudentDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:41:58.423Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ITeacherGrpcService.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\IServices\\ITeacherGrpcService.cs",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\IServices\\ITeacherGrpcService.cs",
+              "ToolTip": "C:\\Projects\\SMN.Common\\IServices\\ITeacherGrpcService.cs",
+              "RelativeToolTip": "..\\SMN.Common\\IServices\\ITeacherGrpcService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:40:57.604Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IStudentGrpcService.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\IServices\\IStudentGrpcService.cs",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\IServices\\IStudentGrpcService.cs",
+              "ToolTip": "C:\\Projects\\SMN.Common\\IServices\\IStudentGrpcService.cs",
+              "RelativeToolTip": "..\\SMN.Common\\IServices\\IStudentGrpcService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:40:56.444Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AutoMapperProfile.cs",
+              "DocumentMoniker": "C:\\Projects\\SMN.Common\\AutoMapper\\AutoMapperProfile.cs",
+              "RelativeDocumentMoniker": "..\\SMN.Common\\AutoMapper\\AutoMapperProfile.cs",
+              "ToolTip": "C:\\Projects\\SMN.Common\\AutoMapper\\AutoMapperProfile.cs",
+              "RelativeToolTip": "..\\SMN.Common\\AutoMapper\\AutoMapperProfile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T02:40:22.595Z"
             }
           ]
         },
         {
-          "DockedWidth": 1498,
+          "DockedHeight": 107,
           "SelectedChildIndex": -1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"

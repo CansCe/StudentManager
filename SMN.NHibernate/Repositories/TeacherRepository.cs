@@ -1,11 +1,6 @@
-using NHibernate;
+using NHibernate.Linq;
 using SMN.Common.Models;
 using SMN.NHibernate.IRepositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using ISession = NHibernate.ISession;
 
 namespace SMN.NHibernate.Repositories
@@ -16,6 +11,25 @@ namespace SMN.NHibernate.Repositories
         public TeacherRepository(ISession session) : base(session)
         {
             _session = session;
+        }
+
+        public async Task<Teacher?> GetByIdWithClassesAndStudentsAsync(int id)
+        {
+            try
+            {
+                var teacher = await _session.Query<Teacher>()
+                    .Where(t => t.Id == id)
+                    .FetchMany(t => t.Classes)
+                    .ThenFetchMany(c => c.Students)
+                    .FirstOrDefaultAsync();
+
+                return teacher;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error in GetByIdWithClassesAndStudentsAsync: {e.Message}");
+                return null;
+            }
         }
     }
 }

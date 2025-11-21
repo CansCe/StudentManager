@@ -1,0 +1,55 @@
+﻿@page "/chart"
+@using AntDesign
+@using AntDesign.Charts
+@using SMN.Common.Dtos.Student
+@using SMN.Common.IServices
+@using SMN.Pages
+
+<Breadcrumb Style="margin-bottom: 16px;">
+    <BreadcrumbItem>Home</BreadcrumbItem>
+    <BreadcrumbItem>Charts</BreadcrumbItem>
+</Breadcrumb>
+
+<Card Style="margin-bottom: 16px;">
+    <h2 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 500;">Student Score Charts by Class</h2>
+    <p style="margin: 0; color: rgba(0, 0, 0, 0.45);">View score charts for each class</p>
+</Card>
+
+@if (loading)
+{
+    <Card>
+        <Spin Size="SpinSize.Large" />
+    </Card>
+}
+else if (classCharts.Any())
+{
+    <Card>
+        <Tabs @bind-ActiveKey="activeTabKey">
+            @for (int i = 0; i < classCharts.Count; i++)
+            {
+                var classChart = classCharts[i];
+                var tabKey = classChart.ClassId?.ToString() ?? i.ToString();
+                <TabPane Key="@tabKey">
+                    <TabTemplate>@classChart.ClassName</TabTemplate>
+                    <ChildContent>
+                        <div style="margin-bottom: 16px;">
+                            <p style="margin: 0 0 8px 0; color: rgba(0, 0, 0, 0.45);">
+                                <strong>Subject:</strong> @classChart.Subject | 
+                                <strong>Students:</strong> @classChart.StudentCount | 
+                                <strong>Average Score:</strong> @Math.Round(classChart.AverageScore, 2)
+                            </p>
+                        </div>
+                        @if (classChart.ChartData.Any())
+                        {
+                            <AntDesign.Charts.Line Data="classChart.ChartData" Config="lineChartConfig" />
+                        }
+                        else if (activeTabKey == tabKey)
+                        {
+                            <Spin Size="SpinSize.Large" />
+                        }
+                    </ChildContent>
+                </TabPane>
+            }
+        </Tabs>
+    </Card>
+}

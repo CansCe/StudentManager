@@ -151,6 +151,7 @@ C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.AssemblyInfoInputs.cache
 C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.AssemblyInfo.cs
 C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.csproj.CoreCompileInputs.cache
 C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.MvcApplicationPartsAssemblyInfo.cache
+C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.sourcelink.json
 C:\Projects\SMN.Service\obj\Debug\net8.0\rjimswa.dswa.cache.json
 C:\Projects\SMN.Service\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 C:\Projects\SMN.Service\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
@@ -160,10 +161,10 @@ C:\Projects\SMN.Service\obj\Debug\net8.0\staticwebassets.build.json.cache
 C:\Projects\SMN.Service\obj\Debug\net8.0\staticwebassets.development.json
 C:\Projects\SMN.Service\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Projects\SMN.Service\obj\Debug\net8.0\swae.build.ex.cache
+C:\Projects\SMN.Service\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Serv.72392869.Up2Date
 C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.dll
 C:\Projects\SMN.Service\obj\Debug\net8.0\refint\SMN.Service.dll
 C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.pdb
 C:\Projects\SMN.Service\obj\Debug\net8.0\SMN.Service.genruntimeconfig.cache
 C:\Projects\SMN.Service\obj\Debug\net8.0\ref\SMN.Service.dll
-C:\Projects\SMN.Service\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
